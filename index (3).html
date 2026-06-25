@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的卡通小主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #a1c4fd 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "幼圆", "华文琥珀", "Microsoft YaHei", sans-serif;
+            padding: 30px 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 卡通彩色气泡动态背景 */
+        .bubble-box {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: floatUp 10s infinite linear;
+        }
+        .bubble:nth-child(1) { width: 40px; height: 40px; background: #ff9a9e; left: 10%; animation-duration: 8s; }
+        .bubble:nth-child(2) { width: 60px; height: 60px; background: #a18cd1; left: 25%; animation-duration: 12s; animation-delay: 1s; }
+        .bubble:nth-child(3) { width: 30px; height: 30px; background: #fad0c4; left: 45%; animation-duration: 7s; animation-delay: 2s; }
+        .bubble:nth-child(4) { width: 70px; height: 70px; background: #84fab0; left: 65%; animation-duration: 14s; animation-delay: 0.5s; }
+        .bubble:nth-child(5) { width: 45px; height: 45px; background: #8fd3f4; left: 85%; animation-duration: 9s; animation-delay: 3s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* 弹跳动画 */
+        @keyframes bounce {
+            0%,100% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+            50% { transform: scale(0.9); }
+            70% { transform: scale(1.1); }
+        }
+        .bounce-ani {
+            animation: bounce 0.6s ease;
+        }
+
+        /* 主卡片 卡通风格 */
+        .card {
+            width: 560px;
+            background: #ffffffdd;
+            border-radius: 32px;
+            padding: 36px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 1;
+            transition: background 0.5s ease;
+        }
+
+        /* 头部 */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .avatar {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255,154,158,0.4);
+        }
+        .name {
+            font-size: 32px;
+            color: #ff6b6b;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        .sub {
+            font-size: 16px;
+            color: #845ec2;
+        }
+
+        /* 板块标题 不同颜色不同字号 */
+        .title1 {
+            font-size: 22px;
+            color: #ff8c42;
+            margin: 20px 0 10px;
+        }
+        .title2 {
+            font-size: 20px;
+            color: #0081a7;
+            margin: 20px 0 10px;
+        }
+        .title3 {
+            font-size: 21px;
+            color: #845ec2;
+            margin: 20px 0 10px;
+        }
+        .title4 {
+            font-size: 19px;
+            color: #2a9d8f;
+            margin: 20px 0 10px;
+        }
+
+        /* 正文 */
+        .text {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.9;
+            padding-left: 8px;
+        }
+
+        /* 交互按钮 */
+        .btn-box {
+            text-align: center;
+            margin-top: 25px;
+        }
+        .fun-btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            font-size: 17px;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(245,87,108,0.4);
+            transition: transform 0.3s ease;
+        }
+        .fun-btn:hover {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+    <!-- 动态气泡背景 -->
+    <div class="bubble-box">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <div class="card" id="mainCard">
+        <div class="header">
+            <div class="avatar" id="avatar">😊</div>
+            <div class="name">蔡助威</div>
+            <div class="sub">计算机应用技术 </div>
+        </div>
+
+        <div class="title1">🏠 基础小档案</div>
+        <div class="text">
+            家乡：河南周口<br>
+            学校：郑州信息科技职业学院<br>
+            年级：2025级新生
+        </div>
+
+        <div class="title2">💻 技能点点亮中</div>
+        <div class="text">
+            ✨ HTML+CSS 网页制作<br>
+            ✨ UI界面设计 & 原型交互<br>
+            ✨ AI辅助美化页面小能手
+        </div>
+
+        <div class="title3">🎮 兴趣小爱好</div>
+        <div class="text">
+            敲代码做网页、户外运动健身、研究各种好看的界面设计
+        </div>
+
+        <div class="title4">🚀 小小目标</div>
+        <div class="text">
+            学好前端技术，攒更多项目经验，做更厉害的设计～
+        </div>
+
+        <div class="btn-box">
+            <button class="fun-btn" id="colorBtn">✨ 点我变颜色 ✨</button>
+        </div>
+    </div>
+
+    <script>
+        // 交互1：点击头像 弹跳+打招呼
+        const avatar = document.getElementById('avatar');
+        avatar.addEventListener('click', function(){
+            avatar.classList.remove('bounce-ani');
+            void avatar.offsetWidth; // 重置动画
+            avatar.classList.add('bounce-ani');
+            alert('嗨～欢迎来到我的卡通小主页🥳');
+        });
+
+        // 交互2：点击按钮 切换卡片背景色
+        const card = document.getElementById('mainCard');
+        const btn = document.getElementById('colorBtn');
+        const colors = [
+            '#ffffffdd',
+            '#fff0f5dd',
+            '#f0f8ffdd',
+            '#f5fffa',
+            '#fffaf0dd'
+        ];
+        let index = 0;
+        btn.addEventListener('click', function(){
+            index = (index + 1) % colors.length;
+            card.style.background = colors[index];
+        });
+    </script>
+</body>
+</html>
